@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--change-request")
     ap.add_argument("--replay-only", action="store_true")
     ap.add_argument("--prb-dict", default="", help="what the data dictionary claims, e.g. ALPHA=percent,BRAVO=percent,CHARLIE=ratio")
+    ap.add_argument("--ui-after-change", action="store_true", help="overwrite ui_state.json with the post-change result")
     a = ap.parse_args()
     T = time.time()
     ckpt = os.path.join(a.artifacts, "checkpoint.pkl")
@@ -101,6 +102,9 @@ def main():
         res2 = evaluate(state2, refs2, cfg2)
         print(f"A6: {res2['total_gb']:.2f}")
         print(f"A7: {res2['unplanned']}", flush=True)
+        if a.ui_after_change:
+            sl2 = detect_sleeping_cells(res2["series"], refs2, cfg2)
+            write_ui_state(build_ui_state(res2, sl2, refs2, cfg2, state2), a.artifacts)
         log("change request replay complete", T)
 
 
