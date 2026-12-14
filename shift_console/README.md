@@ -4,9 +4,10 @@ DGP1.eyJ2IjoxLCJyIjoiMjMyMDYwIiwibiI6IkhhcnJpcyBDaGFybGVzIEdvbnNhbHZlcyIsInMiOjE
 
 ```
 pip install -r requirements.txt
-python evaluate_answers.py --data-dir C:\assignment_pro\data --prb-dict "ALPHA=percent,BRAVO=percent,CHARLIE=ratio"   # prints A1-A5, writes artifacts/
-python evaluate_answers.py --replay-only --change-request cr.json                           # A6/A7 from checkpoint in 
-streamlit run app.py                                                                                 # (reads artifacts/ui_state.json only)
+python evaluate_answers.py --data-dir data --prb-dict "ALPHA=percent,BRAVO=percent,CHARLIE=ratio"   # prints A1-A5, writes artifacts/        make sure to change the data dir in the data word mention above
+python evaluate_answers.py --replay-only --change-request cr.json                           # A6/A7 from checkpoint in
+before running the change-request command change the dir of the csv file that handels the path of the new kpi file in cr.json 
+streamlit run app.py                                                                      # (reads artifacts/ui_state.json only)
 ```
 `data/` must hold `kpi_5min.csv`, `cells.csv` (cell_id, site_id, vendor, status, decommissioned_at), `maintenance.csv` (site_id, start, end; IST).
 
