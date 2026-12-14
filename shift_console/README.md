@@ -14,13 +14,15 @@ Stream -> site-hash-partitioned workers (R1 dedup + R2 lag audit) -> per-cell so
 A1-A7 go to stdout only; the UI export contains no A-keys and `app.py` strips any that appear.
 Change requests (JSON): `rules`, `maintenance_add/remove`, `decommission/recommission`, `exclude_cells/sites`, `window`, `patch_rows_csv`; the clean readings are checkpointed, so only R3-R7 re-run.
 
-## Assumptions to confirm against the real data
-- Maintenance times are IST (naive -> minus 5:30); `decommissioned_at` and KPI `ts` are UTC.
-- R6 "fully inside": first and last down-interval timestamps inside one window, inclusive (`planned_use_interval_end` makes it stricter).
-- R5 overlap: touching-but-not-overlapping outages stay separate (`merge_adjacent` flips it). A missing row breaks a down streak.
-- R2: late rows are kept (spec says they can arrive up to 2 h late); violations are logged only if an arrival column exists.
-- R7 scale is inferred per vendor from the data (max <= 1.0 => x100).
-- Sleeping cell: Day 2 run of >= 12 intervals (1 h), avail >= 270 s, traffic <= 2% of the cell's Day-1 mean, while the same Day-1 slots were >= 50% of its mean and mostly non-zero. Tunable in `RuleConfig`.
+## LLm used
+Used Google Gemini to define an outline for the project and the components that need to be deginsed
+used claude ai for the actual develovement of the project based on the outline designed by gemini 
+TechStack:
+Python for backend
+plotly for various plots
+streamlit for the frontend
+
+
 
 ## Data vs dictionary discrepancies these are generate via scripts in function present in pipline/export.py
 - extra kpi columns ignored: ['rrc_conn', 'drop_calls', 'call_attempts']
